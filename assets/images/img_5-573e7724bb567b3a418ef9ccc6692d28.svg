@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="arch-svg" viewBox="0 0 1320 920" width="1320" height="920" xmlns="http://www.w3.org/2000/svg"><rect width="1320" height="920" fill="#ffffff"/>
+              <defs>
+                <!-- Arrowheads -->
+                <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+                </marker>
+                <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+                </marker>
+                <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d97706"/>
+                </marker>
+                <marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0891b2"/>
+                </marker>
+                <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+                </marker>
+                <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/>
+                </marker>
+                <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+                </marker>
+
+                <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+                </filter>
+              </defs>
+
+              <!-- ==================== SWIMLANE BACKGROUNDS ==================== -->
+              <!-- Layer 1: Clients -->
+              <rect x="20" y="18" width="1280" height="92" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+              <text x="36" y="38" font-size="12" font-weight="700" fill="#475569">LAYER 1 · 上游调用与终端接入层（多租户业务方 / E2B SDK / CI 镜像流水线）</text>
+
+              <!-- Layer 2: Enterprise Multi-Tenant Layer -->
+              <rect x="20" y="152" width="1280" height="214" rx="12" fill="#f0f7ff" stroke="#60a5fa" stroke-width="1.4" stroke-dasharray="6 4"/>
+              <text x="36" y="174" font-size="12" font-weight="700" fill="#1d4ed8">LAYER 2 · 企业自研多租户扩展层（承接租户权限、元数据归属、配额治理、私服 Harbor 镜像与构建编排）</text>
+
+              <!-- Trust Boundary Line -->
+              <line x1="20" y1="382" x2="1300" y2="382" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="7 5"/>
+              <rect x="472" y="371" width="380" height="22" rx="11" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+              <text x="662" y="386" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b91c1c">🔒 控制面内网零暴露边界（NetworkPolicy 禁止直连 CubeMaster/TC）</text>
+
+              <!-- Layer 3: Open-source CubeSandbox Control Plane -->
+              <rect x="20" y="420" width="1280" height="226" rx="12" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.4"/>
+              <text x="36" y="442" font-size="12" font-weight="700" fill="#6d28d9">LAYER 3 · 开源 CubeSandbox 控制面 &amp; 代理面（基于原生扩展 Hook 对接，核心组件保持极低侵入）</text>
+
+              <!-- Layer 4: Compute DataNode Pools -->
+              <rect x="20" y="698" width="1280" height="202" rx="12" fill="#f0fdf4" stroke="#34d399" stroke-width="1.4"/>
+              <text x="36" y="720" font-size="12" font-weight="700" fill="#047857">LAYER 4 · 计算资源池（DataNode / Cubelet + RustVMM / KVM 硬件级强隔离 + XFS reflink 本地盘）</text>
+
+              <!-- ==================== EDGES / CONNECTIONS (DRAWN BELOW OR ABOVE CAREFULLY) ==================== -->
+
+              <!-- E1: SDK -> platform-api (control) -->
+              <g class="arch-edge" data-flows="control">
+                <path class="flow-line" d="M 180 96 L 180 190" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+                <rect x="78" y="118" width="198" height="22" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+                <text x="177" y="133" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">① 业务请求 (Tenant API Key)</text>
+              </g>
+
+              <!-- E2: Console -> platform-importer (image) -->
+              <g class="arch-edge" data-flows="image">
+                <path class="flow-line" d="M 700 96 L 700 190" fill="none" stroke="#0891b2" stroke-width="2" marker-end="url(#arr-cyan)"/>
+                <rect x="590" y="118" width="220" height="22" rx="6" fill="#ffffff" stroke="#a5f3fc"/>
+                <text x="700" y="133" text-anchor="middle" font-size="11" font-weight="600" fill="#0e7490">③ 镜像上传 / Dockerfile / 下载请求</text>
+              </g>
+
+              <!-- E3: DataClient -> CubeProxy (dataplane) via open right highway -->
+              <g class="arch-edge" data-flows="dataplane">
+                <path class="flow-line" d="M 1185 96 L 1185 456" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+                <rect x="1116" y="250" width="142" height="42" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+                <text x="1187" y="268" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">④ 沙箱数据面流量</text>
+                <text x="1187" y="283" text-anchor="middle" font-size="10.5" fill="#dc2626">必带 TrafficAccessToken</text>
+              </g>
+
+              <!-- E4: platform-api <-> MetaDB (control, webhook, image) -->
+              <g class="arch-edge" data-flows="control webhook image">
+                <path class="flow-line" d="M 322 262 L 356 262" fill="none" stroke="#2563eb" stroke-width="1.8" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+              </g>
+
+              <!-- E5: platform-importer <-> platform-api (routed below MetaDB at y=346) -->
+              <g class="arch-edge" data-flows="image">
+                <path class="flow-line" d="M 584 316 L 560 316 L 560 348 L 286 348 L 286 336" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-cyan)"/>
+                <rect x="364" y="337" width="184" height="20" rx="5" fill="#ffffff" stroke="#a5f3fc"/>
+                <text x="456" y="351" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0e7490">查租户池节点 / 回写模板归属</text>
+              </g>
+
+              <!-- E6: platform-importer <-> Harbor (image) -->
+              <g class="arch-edge" data-flows="image">
+                <path class="flow-line" d="M 858 262 L 896 262" fill="none" stroke="#0891b2" stroke-width="2" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+              </g>
+
+              <!-- E7: platform-api -> CubeAPI (Proxy Create/List/Manage with Trusted Labels) -->
+              <g class="arch-edge" data-flows="control">
+                <path class="flow-line" d="M 102 336 L 102 462" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+                <rect x="28" y="368" width="144" height="34" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+                <text x="100" y="383" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">代理转发 (Service Token)</text>
+                <text x="100" y="396" text-anchor="middle" font-size="9.8" fill="#2563eb">注入可信 tenant_* 标签</text>
+              </g>
+
+              <!-- E8: CubeAPI -> platform-api (Auth Callback) -->
+              <g class="arch-edge" data-flows="control">
+                <path class="flow-line" d="M 218 462 L 218 336" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-amber)"/>
+                <rect x="180" y="368" width="112" height="30" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+                <text x="236" y="382" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b45309">Auth Callback</text>
+                <text x="236" y="394" text-anchor="middle" font-size="9.5" fill="#92400e">仅 4 Header · 200放行</text>
+              </g>
+
+              <!-- E9: CubeMaster -> platform-api (Lifecycle Webhook) -->
+              <g class="arch-edge" data-flows="webhook">
+                <path class="flow-line" d="M 340 462 L 340 411 L 274 411 L 274 336" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-purple)"/>
+                <rect x="300" y="401" width="138" height="20" rx="5" fill="#f5f3ff" stroke="#c4b5fd"/>
+                <text x="369" y="415" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6d28d9">⑤ Lifecycle Webhook</text>
+              </g>
+
+              <!-- E10: CubeAPI -> CubeMaster -->
+              <g class="arch-edge" data-flows="control schedule">
+                <path class="flow-line" d="M 254 534 L 300 534" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-purple)"/>
+              </g>
+
+              <!-- E11: CubeMaster <-> scheduler-plugin (UDS gRPC) -->
+              <g class="arch-edge" data-flows="schedule">
+                <path class="flow-line" d="M 530 534 L 572 534" fill="none" stroke="#d97706" stroke-width="2.4" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+                <rect x="532" y="494" width="38" height="28" rx="5" fill="#fffbeb" stroke="#f59e0b"/>
+                <text x="551" y="506" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">UDS</text>
+                <text x="551" y="518" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">gRPC</text>
+              </g>
+
+              <!-- E12: platform-importer -> CubeMaster (/cube/template/from-image) -->
+              <g class="arch-edge" data-flows="image">
+                <path class="flow-line" d="M 656 336 L 656 409 L 456 409 L 456 462" fill="none" stroke="#0891b2" stroke-width="2" marker-end="url(#arr-cyan)"/>
+                <rect x="472" y="399" width="186" height="20" rx="5" fill="#ecfeff" stroke="#67e8f9"/>
+                <text x="565" y="413" text-anchor="middle" font-size="10.2" font-weight="600" fill="#0e7490">from-image (Robot凭证 + scope)</text>
+              </g>
+
+              <!-- E13: CubeMaster -> CubeTemplateCenter (along y=449 clear corridor above scheduler-plugin) -->
+              <g class="arch-edge" data-flows="image">
+                <path class="flow-line" d="M 505 462 L 505 449 L 870 449 L 870 462" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+                <rect x="615" y="438" width="156" height="19" rx="5" fill="#ffffff" stroke="#ddd6fe"/>
+                <text x="693" y="451" text-anchor="middle" font-size="10" font-weight="600" fill="#6d28d9">/tc/api/v1/build &amp; 状态回调</text>
+              </g>
+
+              <!-- E14: CubeTemplateCenter -> Harbor (Native Pull with Robot Account) -->
+              <g class="arch-edge" data-flows="image">
+                <path class="flow-line" d="M 970 462 L 970 326" fill="none" stroke="#0891b2" stroke-width="2.2" marker-end="url(#arr-cyan)"/>
+                <rect x="890" y="376" width="160" height="30" rx="6" fill="#ecfeff" stroke="#67e8f9"/>
+                <text x="970" y="390" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e7490">Native OCI 拉取</text>
+                <text x="970" y="402" text-anchor="middle" font-size="9.5" fill="#155e75">租户 Project 级只读 Robot</text>
+              </g>
+
+              <!-- E15: CubeMaster -> DataNode Pools (Scheduling & Template Distribution Bus at y=666) -->
+              <g class="arch-edge" data-flows="schedule image">
+                <path class="flow-line" d="M 415 606 L 415 666 L 238 666 L 238 734" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+                <path class="flow-line" d="M 415 666 L 640 666 L 640 734" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+                <path class="flow-line" d="M 640 666 L 1015 666 L 1015 734" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+                <rect x="292" y="654" width="290" height="22" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+                <text x="437" y="669" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">② 按租户池精准调度 / distribution_scope 定向分发</text>
+              </g>
+
+              <!-- E16: CubeProxy & CubeEgress <-> DataNode Pools (Data Plane Bus at y=684) -->
+              <g class="arch-edge" data-flows="dataplane">
+                <path class="flow-line" d="M 1185 612 L 1185 734" fill="none" stroke="#dc2626" stroke-width="2" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+                <path class="flow-line" d="M 1185 684 L 745 684 L 745 734" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+                <path class="flow-line" d="M 745 684 L 335 684 L 335 734" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+                <rect x="762" y="673" width="236" height="21" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+                <text x="880" y="687" text-anchor="middle" font-size="10.3" font-weight="700" fill="#b91c1c">④ Token 路由转发 &amp; Egress 封禁内网</text>
+              </g>
+
+              <!-- ==================== NODES ==================== -->
+
+              <!-- LAYER 1 NODES -->
+              <g class="arch-node" data-id="client-sdk" data-flows="control">
+                <rect class="node-box" x="64" y="48" width="232" height="48" rx="9" fill="#ffffff" stroke="#64748b" stroke-width="1.5" filter="url(#card-shadow)"/>
+                <text x="180" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">上游业务方 / E2B SDK</text>
+                <text x="180" y="85" text-anchor="middle" font-size="11" fill="#475569">E2B_API_URL 指向 platform-api</text>
+              </g>
+
+              <g class="arch-node" data-id="client-console" data-flows="image">
+                <rect class="node-box" x="580" y="48" width="240" height="48" rx="9" fill="#ffffff" stroke="#64748b" stroke-width="1.5" filter="url(#card-shadow)"/>
+                <text x="700" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">企业控制台 / CI 镜像流水线</text>
+                <text x="700" y="85" text-anchor="middle" font-size="11" fill="#475569">镜像上传 · Dockerfile 构建 · 模板管理</text>
+              </g>
+
+              <g class="arch-node" data-id="client-data" data-flows="dataplane">
+                <rect class="node-box" x="1070" y="48" width="214" height="48" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.5" filter="url(#card-shadow)"/>
+                <text x="1177" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">沙箱数据面访问端</text>
+                <text x="1177" y="85" text-anchor="middle" font-size="11" fill="#b91c1c">&lt;port&gt;-&lt;id&gt;.domain (envd / Web)</text>
+              </g>
+
+              <!-- LAYER 2 NODES -->
+              <g class="arch-node selected" data-id="platform-api" data-flows="control webhook image">
+                <rect class="node-box" x="44" y="190" width="278" height="146" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#card-shadow)"/>
+                <rect x="44" y="190" width="278" height="32" rx="10" fill="#2563eb"/>
+                <rect x="44" y="210" width="278" height="12" fill="#2563eb"/>
+                <text x="58" y="211" font-size="13" font-weight="700" fill="#ffffff">platform-api（自研网关）</text>
+                <rect x="256" y="197" width="56" height="18" rx="4" fill="#dbeafe"/>
+                <text x="284" y="210" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">核心自研</text>
+                <text x="58" y="241" font-size="11.5" fill="#1e293b">• 多租户 AK/SK &amp; JWT 鉴权、配额预占</text>
+                <text x="58" y="259" font-size="11.5" fill="#1e293b">• 校验 template / volume / snapshot 归属</text>
+                <text x="58" y="277" font-size="11.5" font-weight="600" fill="#1d4ed8">• 覆写可信 cube.tenant_* 防伪造标签</text>
+                <text x="58" y="295" font-size="11.5" fill="#1e293b">• 租户级别名映射 &amp; 拦截 host-mount</text>
+                <text x="58" y="313" font-size="11.5" fill="#1e293b">• 承接 CubeAPI Callback &amp; Webhook</text>
+              </g>
+
+              <g class="arch-node" data-id="meta-db" data-flows="control webhook image">
+                <rect class="node-box" x="356" y="206" width="186" height="114" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6" filter="url(#card-shadow)"/>
+                <text x="449" y="228" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">多租户元数据库 / Redis</text>
+                <line x1="370" y1="238" x2="528" y2="238" stroke="#dbeafe" stroke-width="1"/>
+                <text x="370" y="256" font-size="11" fill="#334155">• tenants (pool / quota)</text>
+                <text x="370" y="273" font-size="11" fill="#334155">• sandbox_bindings</text>
+                <text x="370" y="290" font-size="11" fill="#334155">• template_bindings (alias)</text>
+                <text x="370" y="307" font-size="11" fill="#334155">• volume / snapshot 归属</text>
+              </g>
+
+              <g class="arch-node" data-id="platform-importer" data-flows="image">
+                <rect class="node-box" x="584" y="190" width="274" height="146" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="2" filter="url(#card-shadow)"/>
+                <rect x="584" y="190" width="274" height="32" rx="10" fill="#0891b2"/>
+                <rect x="584" y="210" width="274" height="12" fill="#0891b2"/>
+                <text x="598" y="211" font-size="13" font-weight="700" fill="#ffffff">platform-importer（自研）</text>
+                <rect x="792" y="197" width="56" height="18" rx="4" fill="#cffafe"/>
+                <text x="820" y="210" text-anchor="middle" font-size="10" font-weight="700" fill="#155e75">镜像编排</text>
+                <text x="598" y="241" font-size="11.5" fill="#1e293b">• 离线 tar 流式上传 / 外部仓库同步</text>
+                <text x="598" y="259" font-size="11.5" fill="#1e293b">• 隔离 BuildKit 构建 + 自动注入 envd</text>
+                <text x="598" y="277" font-size="11.5" fill="#1e293b">• Trivy 扫描 + 短时下载 Robot Token</text>
+                <text x="598" y="295" font-size="11.5" font-weight="600" fill="#0e7490">• 调 from-image 传 distribution_scope</text>
+                <text x="598" y="313" font-size="11.5" fill="#1e293b">• 异步轮询 job 状态并注册模板归属</text>
+              </g>
+
+              <g class="arch-node" data-id="harbor" data-flows="image">
+                <rect class="node-box" x="896" y="198" width="206" height="128" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" filter="url(#card-shadow)"/>
+                <text x="999" y="221" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">企业私服 Harbor</text>
+                <line x1="910" y1="231" x2="1088" y2="231" stroke="#e0f2fe" stroke-width="1"/>
+                <text x="910" y="250" font-size="11" font-weight="600" fill="#0f172a">• Project 按租户强隔离：</text>
+                <text x="918" y="266" font-size="10.5" font-family="ui-monospace, monospace" fill="#0369a1">harbor.corp/tenant-&lt;id&gt;/*</text>
+                <text x="910" y="285" font-size="11" fill="#334155">• Project 级只读 Robot 凭证</text>
+                <text x="910" y="303" font-size="11" font-weight="600" fill="#b91c1c">• 严禁在 TC 配全局高权账号</text>
+              </g>
+
+              <!-- LAYER 3 NODES -->
+              <g class="arch-node" data-id="cube-api" data-flows="control">
+                <rect class="node-box" x="44" y="462" width="210" height="146" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" filter="url(#card-shadow)"/>
+                <rect x="44" y="462" width="210" height="30" rx="10" fill="#7c3aed"/>
+                <rect x="44" y="480" width="210" height="12" fill="#7c3aed"/>
+                <text x="56" y="482" font-size="13" font-weight="700" fill="#ffffff">CubeAPI（Rust）</text>
+                <rect x="192" y="468" width="54" height="18" rx="4" fill="#ede9fe"/>
+                <text x="219" y="481" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">0 侵入</text>
+                <text x="56" y="512" font-size="11.2" fill="#1e293b">• AUTH_CALLBACK_URL</text>
+                <text x="56" y="530" font-size="11.2" fill="#1e293b">• 仅透传 4 个 Header</text>
+                <text x="56" y="548" font-size="11.2" font-weight="600" fill="#b45309">• ⚠ 看不到 Body / List</text>
+                <text x="56" y="566" font-size="11.2" fill="#334155">• 拒绝租户直调创建与列表</text>
+                <text x="56" y="584" font-size="11.2" fill="#334155">• 仅放行平台 Token 或单 ID</text>
+              </g>
+
+              <g class="arch-node" data-id="cube-master" data-flows="control schedule image webhook">
+                <rect class="node-box" x="300" y="462" width="230" height="146" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" filter="url(#card-shadow)"/>
+                <rect x="300" y="462" width="230" height="30" rx="10" fill="#7c3aed"/>
+                <rect x="300" y="480" width="230" height="12" fill="#7c3aed"/>
+                <text x="312" y="482" font-size="13" font-weight="700" fill="#ffffff">CubeMaster（Go）</text>
+                <rect x="444" y="468" width="78" height="18" rx="4" fill="#fef3c7"/>
+                <text x="483" y="481" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">建议~15行补丁</text>
+                <text x="312" y="512" font-size="11.2" font-weight="600" fill="#1e293b">• profile_route_label_keys</text>
+                <text x="312" y="530" font-size="11.2" fill="#1e293b">• 6 强制 Guards + gRPC 调度</text>
+                <text x="312" y="548" font-size="11.2" fill="#1e293b">• 模板元数据 &amp; 分发编排</text>
+                <text x="312" y="566" font-size="11.2" fill="#6d28d9">• Lifecycle Webhook 异步推送</text>
+                <text x="312" y="584" font-size="11.2" font-weight="700" fill="#dc2626">• ⚠ restoreplace 需补标签透传</text>
+              </g>
+
+              <g class="arch-node" data-id="scheduler-plugin" data-flows="schedule">
+                <rect class="node-box" x="572" y="464" width="218" height="144" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#card-shadow)"/>
+                <rect x="572" y="464" width="218" height="30" rx="10" fill="#d97706"/>
+                <rect x="572" y="482" width="218" height="12" fill="#d97706"/>
+                <text x="584" y="484" font-size="12.8" font-weight="700" fill="#ffffff">scheduler-plugin (自研)</text>
+                <rect x="734" y="470" width="48" height="18" rx="4" fill="#fef3c7"/>
+                <text x="758" y="483" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Sidecar</text>
+                <text x="584" y="514" font-size="11.2" fill="#1e293b">• 实现 plugin.proto (v1)</text>
+                <text x="584" y="532" font-size="11.2" font-weight="600" fill="#b45309">• Filter: 严格匹配租户池</text>
+                <text x="584" y="550" font-size="11.2" font-weight="700" fill="#dc2626">• 必须 fail-closed + 默认拒绝</text>
+                <text x="584" y="568" font-size="11.2" fill="#1e293b">• Score: 本地模板亲和 + 水位</text>
+                <text x="584" y="586" font-size="11.2" fill="#475569">• 无状态冻结快照 · 熔断 3次/30s</text>
+              </g>
+
+              <g class="arch-node" data-id="cube-tc" data-flows="image">
+                <rect class="node-box" x="832" y="462" width="218" height="146" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" filter="url(#card-shadow)"/>
+                <rect x="832" y="462" width="218" height="30" rx="10" fill="#7c3aed"/>
+                <rect x="832" y="480" width="218" height="12" fill="#7c3aed"/>
+                <text x="844" y="482" font-size="12.5" font-weight="700" fill="#ffffff">CubeTemplateCenter</text>
+                <rect x="992" y="468" width="50" height="18" rx="4" fill="#ede9fe"/>
+                <text x="1017" y="481" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">0 侵入</text>
+                <text x="844" y="512" font-size="11.2" fill="#1e293b">• Native OCI 流式拉取(无Docker)</text>
+                <text x="844" y="530" font-size="11.2" fill="#1e293b">• 请求级 Robot 凭证覆盖默认</text>
+                <text x="844" y="548" font-size="11.2" fill="#1e293b">• 生成 rootfs.ext4 &amp; 存 S3/FS</text>
+                <text x="844" y="566" font-size="11.2" fill="#1e293b">• 注入企业 Harbor 自签根 CA</text>
+                <text x="844" y="584" font-size="11.2" fill="#475569">• 构建完成后回调 CubeMaster</text>
+              </g>
+
+              <!-- Data Plane Group: CubeProxy + CubeEgress -->
+              <g class="arch-node" data-id="cube-proxy-egress" data-flows="dataplane">
+                <rect class="node-box" x="1086" y="456" width="194" height="156" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" filter="url(#card-shadow)"/>
+                <!-- CubeProxy sub-box -->
+                <rect x="1096" y="466" width="174" height="64" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+                <text x="1106" y="485" font-size="12" font-weight="700" fill="#991b1b">CubeProxy（入口数据面）</text>
+                <text x="1106" y="502" font-size="10.5" fill="#7f1d1d">• AllowPublicTraffic=false</text>
+                <text x="1106" y="518" font-size="10.5" fill="#7f1d1d">• 强验 TrafficAccessToken</text>
+                <!-- CubeEgress sub-box -->
+                <rect x="1096" y="538" width="174" height="64" rx="7" fill="#fff7ed" stroke="#fdba74"/>
+                <text x="1106" y="557" font-size="12" font-weight="700" fill="#9a3412">CubeEgress（出网安全）</text>
+                <text x="1106" y="574" font-size="10.5" fill="#7c2d12">• denyOut 封控制面/元数据</text>
+                <text x="1106" y="590" font-size="10.5" fill="#7c2d12">• 外部 API 凭证托管</text>
+              </g>
+
+              <!-- LAYER 4 NODES: DataNode Pools -->
+              <g class="arch-node" data-id="pool-a" data-flows="schedule image dataplane">
+                <rect class="node-box" x="48" y="734" width="380" height="146" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#card-shadow)"/>
+                <rect x="48" y="734" width="380" height="30" rx="10" fill="#059669"/>
+                <rect x="48" y="752" width="380" height="12" fill="#059669"/>
+                <text x="62" y="754" font-size="12.8" font-weight="700" fill="#ffffff">租户 A 独占池（Dedicated DataNode Pool）</text>
+                <rect x="62" y="774" width="352" height="24" rx="5" fill="#ecfdf5" stroke="#a7f3d0"/>
+                <text x="72" y="790" font-size="10.5" font-family="ui-monospace, monospace" font-weight="600" fill="#065f46">isolation=dedicated | tenant_pool=pool-a | tenant_id=t-1001</text>
+                <rect x="62" y="806" width="168" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="146" y="827" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">MicroVM sb-a1 (KVM)</text>
+                <rect x="244" y="806" width="170" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="329" y="827" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">MicroVM sb-a2 (KVM)</text>
+                <text x="62" y="864" font-size="11" fill="#475569">物理机独享 · 仅存储租户 A 模板 (XFS reflink) · 零微架构邻居</text>
+              </g>
+
+              <g class="arch-node" data-id="pool-b" data-flows="schedule image dataplane">
+                <rect class="node-box" x="470" y="734" width="380" height="146" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#card-shadow)"/>
+                <rect x="470" y="734" width="380" height="30" rx="10" fill="#059669"/>
+                <rect x="470" y="752" width="380" height="12" fill="#059669"/>
+                <text x="484" y="754" font-size="12.8" font-weight="700" fill="#ffffff">租户 B 独占池（Dedicated DataNode Pool）</text>
+                <rect x="484" y="774" width="352" height="24" rx="5" fill="#ecfdf5" stroke="#a7f3d0"/>
+                <text x="494" y="790" font-size="10.5" font-family="ui-monospace, monospace" font-weight="600" fill="#065f46">isolation=dedicated | tenant_pool=pool-b | tenant_id=t-2002</text>
+                <rect x="484" y="806" width="168" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="568" y="827" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">MicroVM sb-b1 (KVM)</text>
+                <rect x="666" y="806" width="170" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="751" y="827" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">MicroVM sb-b2 (KVM)</text>
+                <text x="484" y="864" font-size="11" fill="#475569">物理机独享 · 拒绝任何非 t-2002 沙箱与镜像落盘</text>
+              </g>
+
+              <g class="arch-node" data-id="pool-shared" data-flows="schedule image dataplane">
+                <rect class="node-box" x="892" y="734" width="380" height="146" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5 3" filter="url(#card-shadow)"/>
+                <rect x="892" y="734" width="380" height="30" rx="10" fill="#0d9488"/>
+                <rect x="892" y="752" width="380" height="12" fill="#0d9488"/>
+                <text x="906" y="754" font-size="12.8" font-weight="700" fill="#ffffff">公共共享池（Shared Multi-Tenant Pool）</text>
+                <rect x="906" y="774" width="352" height="24" rx="5" fill="#f0fdfa" stroke="#99f6e4"/>
+                <text x="916" y="790" font-size="10.5" font-family="ui-monospace, monospace" font-weight="600" fill="#115e59">isolation=shared | tenant_pool=shared-default</text>
+                <rect x="906" y="806" width="108" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="960" y="827" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">t-3001 KVM</text>
+                <rect x="1028" y="806" width="108" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="1082" y="827" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">t-3002 KVM</text>
+                <rect x="1150" y="806" width="108" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="1204" y="827" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">t-3003 KVM</text>
+                <text x="906" y="864" font-size="11" fill="#475569">高密度共享 · KVM 硬件边界 + 网络封禁 · 严禁溢出至独占池</text>
+              </g>
+            </svg>
